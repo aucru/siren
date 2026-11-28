@@ -14,7 +14,7 @@ storage:
       size: 150GB
 
 rule_files:
-  - ../rules/*.yaml
+  - rules/*.yaml
 
 alerting:
   alertmanagers:
@@ -26,7 +26,7 @@ scrape_configs:
   - job_name: prometheus
     static_configs:
       - targets:
-        - 127.0.0.1:9000
+        - 127.0.0.1:9090
 
   - job_name: blackbox-exporter
     static_configs:
@@ -37,5 +37,5 @@ scrape_configs:
     scrape_interval: 15s
     file_sd_configs:
       - files:
-        - ../targets/nodes.yml
+        - targets/nodes.yml
         refresh_interval: 30s
