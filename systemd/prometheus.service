@@ -1,0 +1,36 @@
+[Unit]
+Description=Prometheus Monitoring System
+Documentation=https://prometheus.io/docs/
+Wants=network-online.target
+After=network-online.target
+
+[Service]
+Type=simple
+
+User=prometheus
+Group=prometheus
+
+EnvironmentFile=/usr/local/prometheus/config/.env
+
+ExecStart=/usr/local/proemtheus/bin/prometheus \
+    --config.file=${PROMETHEUS_CONFIG} \
+    --storage.tsdb.path=${PROMETHEUS_DATA} \
+    --storage.tsdb.retention.time=${PROMETHEUS_RETENTION_TIME} \
+    --storage.tsdb.retention.size=${PROMETHEUS_RETENTION_SIZE} \
+    --storage.tsdb.wal-compression \
+    --web.listen-address=${PROMETHEUS_LISTEN_ADDRESS}
+
+ExecReload=/bin/kill -HUP $MAINPID
+
+Restart=on-failure
+RestartSec=5s
+
+LimitNOFILE=65536
+
+NoNewPrivileges=true
+ProtectSystem=strict
+ProtectHome=true
+ReadWritePaths=/data/monitoring/prometheus
+
+[Install]
+WantedBy=multi-user.target
