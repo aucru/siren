@@ -1,0 +1,9 @@
+- target:
+    - http://192.168.0.100:8000/health
+  labels:
+    domain: dmz
+    project: siren
+    env: prod
+    service: nginx
+    provider: ali
+    zone: cn-hangzhou

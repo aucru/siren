@@ -1,0 +1,10 @@
+- targets:
+    - 255.255.255.255:22
+  labels:
+    domain: dmz
+    project: example
+    env: prod
+    hostname: dmz-nginx-master-01
+    service: ssh
+    provider: ali
+    zone: cn-hangzhou

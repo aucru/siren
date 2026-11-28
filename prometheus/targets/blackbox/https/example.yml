@@ -1,0 +1,20 @@
+- target:
+    - https://siren.example.com
+  labels:
+    domain: dmz
+    project: siren
+    env: prod
+    service: nginx
+    provider: ali
+    zone: cn-hangzhou
+
+- target:
+    - http://siren.example.com
+  labels:
+    domain: dmz
+    project: siren
+    env: prod
+    service: nginx
+    provider: ali
+    zone: cn-hangzhou
+    module: https_redirect

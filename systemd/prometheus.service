@@ -7,12 +7,12 @@ After=network-online.target
 [Service]
 Type=simple
 
-User=prometheus
-Group=prometheus
+User=root
+Group=root
 
 EnvironmentFile=/usr/local/prometheus/config/.env
 
-ExecStart=/usr/local/proemtheus/bin/prometheus \
+ExecStart=/usr/local/prometheus/bin/prometheus \
     --config.file=${PROMETHEUS_CONFIG} \
     --storage.tsdb.path=${PROMETHEUS_DATA} \
     --storage.tsdb.retention.time=${PROMETHEUS_RETENTION_TIME} \

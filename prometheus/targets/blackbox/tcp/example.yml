@@ -1,0 +1,9 @@
+- targets:
+    - 255.255.255.255:3306
+  labels:
+    domain: dmd
+    project: example
+    env: prod
+    hostname: dmd-mysql-node-01
+    provider: ali
+    zone: cn-hangzhou

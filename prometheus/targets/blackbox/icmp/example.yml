@@ -1,0 +1,10 @@
+- targets:
+    - 192.168.0.110
+  labels:
+    domain: apd
+    project: example
+    env: prod
+    hostname: apd-gpu-node-01
+    service: system
+    provider: ali
+    zone: cn-hangzhou

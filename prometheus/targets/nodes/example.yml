@@ -1,0 +1,10 @@
+- targets:
+    - 127.0.0.1:9100
+  labels:
+    domain: cad
+    project: siren
+    env: prod
+    hostname: cad-mon-node-01
+    service: system
+    provider: onp
+    zone: cn-hangzhou

@@ -1,0 +1,37 @@
+[Unit]
+Description=SIREN Blackbox Exporter
+Documentation=https://github.com/prometheus/blackbox_exporter
+Wants=network-online.target
+After=network-online.target
+
+[Service]
+Type=simple
+
+User=root
+Group=root
+
+EnvironmentFile=/usr/local/blackbox_exporter/config/.env
+
+ExecStart=/usr/local/blackbox_exporter/bin/blackbox_exporter \
+    --config.file=${BLACKBOX_CONFIG} \
+    --web.listen-address=${BLACKBOX_LISTEN_ADDRESS} \
+    --log.level=${BLACKBOX_LOG_LEVEL} \
+    --log.format=${BLACKBOX_LOG_FORMAT}
+
+ExecReload=/bin/kill -HUP $MAINPID
+
+Restart=on-failure
+RestartSec=5s
+
+LimitNOFILE=65536
+
+NoNewPrivileges=true
+ProtectSystem=strict
+ProtectHome=true
+PrivateTmp=true
+
+CapabilityBoundingSet=CAP_NET_RAW
+AmbientCapabilities=CAP_NET_RAW
+
+[Install]
+WantedBy=multi-user.target

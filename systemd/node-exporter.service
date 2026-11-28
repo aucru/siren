@@ -1,0 +1,29 @@
+[Unit]
+Description=SIREN Node Exporter
+Documentation=https://github.com/prometheus/node_exporter
+Wants=network-online.target
+After=network-online.target
+
+[Service]
+Type=simple
+
+User=root
+Group=root
+
+EnvironmentFile=/usr/local/node_exporter/config/.env
+
+ExecStart=/usr/local/node_exporter/bin/node_exporter \
+    --web.listen-address=${NODE_EXPORTER_LISTEN_ADDRESS} \
+    --log.level=${NODE_EXPORTER_LOG_LEVEL} \
+    --log.format=${NODE_EXPORTER_LOG_FORMAT} \
+    $NODE_EXPORTER_OPTIONS
+
+Restart=on-failure
+RestartSec=5s
+
+LimitNOFILE=65536
+
+NoNewPrivileges=true
+
+[Install]
+WantedBy=multi-user.target

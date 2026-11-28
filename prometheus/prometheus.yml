@@ -5,7 +5,8 @@ global:
 
   external_labels:
     monitoring_cluster: cad
-    monitoring_instance: cad-01
+    monitoring_project: siren
+    monitoring_instance: cad-mon-node-01
 
 storage:
   tsdb:
@@ -20,7 +21,7 @@ alerting:
   alertmanagers:
     - static_configs:
       - targets:
-        - ${alter_manager_url}:${alter_manager_port}
+          - ${alter_manager_url}:${alter_manager_port}
 
 scrape_configs:
   - job_name: prometheus
@@ -28,21 +29,145 @@ scrape_configs:
       - targets:
           - 127.0.0.1:9090
         labels:
-          instance: cad-01
-          cluster: cad
-          service: prometheus
-          category: monitoring
+          domain: cad
+          project: siren
           env: prod
-          provider: ali
+          hostname: cad-mon-node-01
+          service: prometheus
+          provider: onp
+          zone: cn-shanghai
 
   - job_name: blackbox-exporter
+    metrics_path: /metrics
+
     static_configs:
       - targets:
-        - ${blackbox_url}:${blackbox_port}
+          - 127.0.0.1:9115
+        labels:
+          domain: cad
+          project: siren
+          env: prod
+          hostname: cad-mon-node-01
+          service: blackbox-exporter
+          provider: onp
+          zone: cn-shanghai
+
+  - job_name: blackbox-http
+    metrics_path: /probe
+
+    params:
+      module: [http_2xx]
+
+    file_sd_configs:
+      - files:
+          - targets/blackbox/http/*.yml
+        refresh_interval: 30s
+
+    relabel_configs:
+      - source_labels: [__address__]
+        target_label: __param_target
+
+      - source_labels: [__param_target]
+        target_label: instance
+
+      - target_label: __address__
+        replacement: 127.0.0.1:9115
+
+  - job_name: blackbox-https
+    metrics_path: /probe
+
+    params:
+      module: [https_2xx]
+
+    file_sd_configs:
+      - files:
+          - targets/blackbox/https/*.yml
+        refresh_interval: 30s
+
+    relabel_configs:
+      - source_labels: [__address__]
+        target_label: __param_target
+
+      - source_labels: [module]
+        regex: (.+)
+        target_label: __param_module
+
+      - source_labels: [__param_module]
+        target_label: module
+
+      - source_labels: [__param_target]
+        target_label: instance
+
+      - target_label: __address__
+        replacement: 127.0.0.1:9115
+
+  - job_name: blackbox-tcp
+    metrics_path: /probe
+
+    params:
+      module: [tcp_connect]
+
+    file_sd_configs:
+      - files:
+          - targets/blackbox/tcp/*.yml
+        refresh_interval: 30s
+
+    relabel_configs:
+      - source_labels: [__address__]
+        target_label: __param_target
+
+      - source_labels: [__param_target]
+        target_label: instance
+
+      - target_label: __address__
+        replacement: 127.0.0.1:9115
+
+  - job_name: blackbox-icmp
+    metrics_path: /probe
+
+    params:
+      module: [icmp]
+
+    file_sd_configs:
+      - files:
+          - targets/blackbox/icmp/*.yml
+        refresh_interval: 30s
+
+    relabel_configs:
+      - source_labels: [__address__]
+        target_label: __param_target
+
+      - source_labels: [__param_target]
+        target_label: instance
+
+      - target_label: __address__
+        replacement: 127.0.0.1:9115
+
+  - job_name: blackbox-ssh
+    metrics_path: /probe
+
+    params:
+      module: [ssh_banner]
+
+    file_sd_configs:
+      - files:
+          - targets/blackbox/ssh/*.yml
+        refresh_interval: 30s
+
+    relabel_configs:
+      - source_labels: [ __address__ ]
+        target_label: __param_target
+
+      - source_labels: [ __param_target ]
+        target_label: instance
+
+      - target_label: __address__
+        replacement: 127.0.0.1:9115
+
 
   - job_name: node-exporter
     scrape_interval: 15s
     file_sd_configs:
       - files:
-        - targets/nodes.yml
+          - targets/nodes/*.yml
         refresh_interval: 30s
