@@ -1,0 +1,35 @@
+[Unit]
+Description=Grafana Loki
+Documentation=https://grafana.com/docs/loki/
+Wants=network-online.target
+After=network-online.target
+
+[Service]
+Type=simple
+
+User=loki
+Group=loki
+
+EnvironmentFile=/etc/loki/loki.env
+
+ExecStart=/usr/local/bin/loki \
+    -config.file=${LOKI_CONFIG} \
+    -config.expand-env=true \
+    -target=all
+
+Restart=on-failure
+RestartSec=5s
+
+TimeoutStopSec=120s
+
+LimitNOFILE=65536
+
+NoNewPrivileges=true
+ProtectSystem=strict
+ProtectHome=true
+PrivateTmp=true
+
+ReadWritePaths=/data/monitoring/loki
+
+[Install]
+WantedBy=multi-user.target

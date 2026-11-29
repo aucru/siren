@@ -1,0 +1,37 @@
+[Unit]
+Description=Grafana Alloy
+Documentation=https://grafana.com/docs/alloy/
+Wants=network-online.target
+After=network-online.target
+
+[Service]
+Type=simple
+
+User=alloy
+Group=alloy
+
+EnvironmentFile=/etc/alloy/.env
+
+ExecStart=/usr/local/bin/alloy run \
+    --storage.path=${ALLOY_DATA} \
+    --server.http.listen-addr=${ALLOY_LISTEN_ADDRESS} \
+    --disable-reporting=${ALLOY_DISABLE_REPORTING} \
+    ${ALLOY_CONFIG}
+
+ExecReload=/bin/kill -HUP $MAINPID
+
+Restart=on-failure
+RestartSec=5s
+TimeoutStopSec=30s
+
+LimitNOFILE=65536
+
+NoNewPrivileges=true
+ProtectSystem=strict
+ProtectHome=true
+PrivateTmp=true
+
+ReadWritePaths=/data/monitoring/alloy
+
+[Install]
+WantedBy=multi-user.target

@@ -1,0 +1,30 @@
+{
+  "name": "faro",
+  "version": "1.0.0",
+  "description": "",
+  "main": "src/index.js",
+  "scripts": {
+    "build": "esbuild src/index.js --bundle --minify --format=iife --platform=browser --target=es2020 --outfile=dist/faro.min.js",
+    "dev": "npm run build -- --watch",
+    "clean": "node -e \"require('fs').rmSync('dist',{recursive:true,force:true})\""
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "devEngines": {
+    "packageManager": {
+      "name": "pnpm",
+      "version": "12.23.0",
+      "onFail": "download"
+    }
+  },
+  "packageManager": "pnpm@12.23.0",
+  "type": "module",
+  "dependencies": {
+    "@grafana/faro-web-sdk": "^2.15.0",
+    "@grafana/faro-web-tracing": "^2.15.0"
+  },
+  "devDependencies": {
+    "esbuild": "0.28.2"
+  }
+}
