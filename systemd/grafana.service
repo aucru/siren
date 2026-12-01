@@ -1,0 +1,13 @@
+[Unit]
+Description=Grafana Server
+After=network.target
+
+[Service]
+Type=simple
+User=grafana
+WorkingDirectory=/usr/local/grafana/
+ExecStart=/usr/local/grafana/bin/grafana server --homepath=/data/monitoring/grafana --config=/usr/local/grafana/config/grafana.ini
+Restart=on-failure
+
+[Install]
+WantedBy=multi-user.target
