@@ -5,8 +5,8 @@ After=network.target
 [Service]
 Type=simple
 User=grafana
-WorkingDirectory=/usr/local/grafana/
-ExecStart=/usr/local/grafana/bin/grafana server --homepath=/data/monitoring/grafana --config=/usr/local/grafana/config/grafana.ini
+WorkingDirectory=/usr/local/grafana13.3
+ExecStart=/usr/local/grafana13.3/bin/grafana server --homepath=/usr/local/grafana13.3 --config=/usr/local/grafana/config/grafana.ini
 Restart=on-failure
 
 [Install]
